@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="100%" height="440" style="background:#0d1117;border-radius:10px;font-family:'Fira Code',JetBrains Mono,Consolas,monospace">
+  <style>
+    .header { fill: #161b22; }
+    .dot-red { fill: #ff5f56; }
+    .dot-yellow { fill: #ffbd2e; }
+    .dot-green { fill: #27c93f; }
+    .title { fill: #8b949e; font-size: 13px; font-weight: 500; }
+    
+    .txt { font-size: 13px; fill: #c9d1d9; }
+    .dim { fill: #8b949e; }
+    .cyan { fill: #58a6ff; font-weight: bold; }
+    .green { fill: #3fb950; font-weight: bold; }
+    .purple { fill: #bc8cff; font-weight: bold; }
+    .yellow { fill: #d29922; font-weight: bold; }
+    .gold { fill: #e3b341; font-weight: bold; }
+    
+    @keyframes lineFade {
+      0%, 8% { opacity: 0; transform: translateY(3px); }
+      12%, 92% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; }
+    }
+    
+    .l1 { animation: lineFade 12s infinite; animation-delay: 0.2s; opacity: 0; }
+    .l2 { animation: lineFade 12s infinite; animation-delay: 1.0s; opacity: 0; }
+    .l3 { animation: lineFade 12s infinite; animation-delay: 1.8s; opacity: 0; }
+    .l4 { animation: lineFade 12s infinite; animation-delay: 2.6s; opacity: 0; }
+    .l5 { animation: lineFade 12s infinite; animation-delay: 3.4s; opacity: 0; }
+    .l6 { animation: lineFade 12s infinite; animation-delay: 4.2s; opacity: 0; }
+    .l7 { animation: lineFade 12s infinite; animation-delay: 5.0s; opacity: 0; }
+    .l8 { animation: lineFade 12s infinite; animation-delay: 5.8s; opacity: 0; }
+    .l9 { animation: lineFade 12s infinite; animation-delay: 6.6s; opacity: 0; }
+    .l10 { animation: lineFade 12s infinite; animation-delay: 7.4s; opacity: 0; }
+    .l11 { animation: lineFade 12s infinite; animation-delay: 8.2s; opacity: 0; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .l1, .l2, .l3, .l4, .l5, .l6, .l7, .l8, .l9, .l10, .l11 {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <!-- Main Terminal Background -->
+  <rect width="820" height="440" rx="10" ry="10" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+
+  <!-- Window Bar -->
+  <path d="M 0 10 C 0 4.477 4.477 0 10 0 L 810 0 C 815.523 0 820 4.477 820 10 L 820 40 L 0 40 Z" class="header" />
+  <circle cx="24" cy="20" r="6" class="dot-red" />
+  <circle cx="44" cy="20" r="6" class="dot-yellow" />
+  <circle cx="64" cy="20" r="6" class="dot-green" />
+  <text x="410" y="25" text-anchor="middle" class="title">solana-dex-routing-engine — illustrative output sample (reference slot 310842190)</text>
+  <line x1="0" y1="40" x2="820" y2="40" stroke="#30363d" stroke-width="1" />
+
+  <!-- Terminal Content -->
+  <g transform="translate(24, 70)">
+    <!-- Line 1: Command Execution -->
+    <g class="l1">
+      <text y="0" class="txt"><tspan class="green">operator@evaluation-host</tspan>:<tspan class="cyan">~/solana-routing</tspan>$ python3 scripts/check-market.py --format demo</text>
+    </g>
+
+    <!-- Line 2: Header separator -->
+    <g class="l2">
+      <text y="26" class="txt"><tspan class="dim">========================================================</tspan></text>
+    </g>
+
+    <!-- Line 3: Title -->
+    <g class="l3">
+      <text y="52" class="txt"><tspan class="cyan">Solana DEX Routing Engine</tspan> | <tspan class="purple">Offline Market Quoter Demo</tspan></text>
+    </g>
+
+    <!-- Line 4: Header separator -->
+    <g class="l4">
+      <text y="78" class="txt"><tspan class="dim">========================================================</tspan></text>
+    </g>
+
+    <!-- Line 5: Pools read & routes -->
+    <g class="l5">
+      <text y="104" class="txt">Mainnet pools read: <tspan class="green">4/4</tspan> | Two-swap routes: <tspan class="cyan">2</tspan> | Three-swap routes: <tspan class="cyan">4</tspan></text>
+    </g>
+
+    <!-- Line 6: Slot snapshot -->
+    <g class="l6">
+      <text y="130" class="txt">Finalized quote snapshot slot: <tspan class="yellow">310842190</tspan></text>
+    </g>
+
+    <!-- Line 7: Explorer link -->
+    <g class="l7">
+      <text y="156" class="txt">Explorer URL: <tspan class="dim">https://explorer.solana.com/block/310842190</tspan></text>
+    </g>
+
+    <!-- Line 8: Route assembly and simulation -->
+    <g class="l8">
+      <text y="182" class="txt">Controlled route assembly: <tspan class="green">2/2 built</tspan> | Local unsigned simulation: <tspan class="green">2/2 passed</tspan></text>
+    </g>
+
+    <!-- Line 9: Section separator -->
+    <g class="l9">
+      <text y="208" class="txt"><tspan class="dim">--------------------------------------------------------</tspan></text>
+    </g>
+
+    <!-- Line 10: Transactions submitted -->
+    <g class="l10">
+      <text y="234" class="txt"><tspan class="green">&#10004; Transactions submitted: 0</tspan> <tspan class="dim">(Read-only simulation mode)</tspan></text>
+    </g>
+
+    <!-- Line 11: Keys required -->
+    <g class="l11">
+      <text y="260" class="txt"><tspan class="green">&#10004; Private keys required: NONE</tspan></text>
+      <text y="286" class="txt"><tspan class="dim">========================================================</tspan></text>
+    </g>
+  </g>
+</svg>

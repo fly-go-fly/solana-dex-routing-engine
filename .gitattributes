@@ -1,0 +1,13 @@
+# GitHub Linguist Language Configuration
+# Tooling and evaluation scripts are vendored/tooling so primary repository language reflects Rust
+support-bot/** linguist-vendored=true
+support-bot/** linguist-documentation=true
+scripts/** linguist-vendored=true
+
+# Ensure Rust client-signer is explicitly detected
+client-signer/**/*.rs linguist-detectable=true
+*.rs linguist-detectable=true
+
+# Shell script line endings
+*.sh text eol=lf
+

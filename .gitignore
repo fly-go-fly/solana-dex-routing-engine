@@ -1,0 +1,27 @@
+# Rust & Binaries
+target/
+bin/
+*.so
+*.dll
+*.dylib
+*.exe
+*.tar.gz
+*.zip
+
+# Sensitive data & Wallets
+*.keypair
+*.json
+!deployment/license-payment.json
+id.json
+keypair.json
+*.env
+.env
+.env.local
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

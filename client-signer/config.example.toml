@@ -1,0 +1,37 @@
+# Solana DEX Isolated Client Signer Configuration (config.example.toml)
+# Holds your private key, verifies instructions against a whitelist, and signs transactions.
+
+# Path to operator trading wallet keypair (JSON array format, chmod 0600)
+keypair_path = "/etc/solana-signer/live-keypair.json"
+
+# Local Unix Domain Socket matching engine socket_path
+ipc_socket_path = "/run/solana-dex/routing.sock"
+
+# Solana Mainnet RPC endpoint for broadcast and state verification
+rpc_url = "https://your-mainnet-rpc.example.com"
+
+# Optional: Jito Block Engine HTTPS endpoint for private bundle submission
+jito_block_engine_url = "https://your-jito-block-engine.example.com"
+
+# Maximum allowable Jito tip per atomic arbitrage cycle (in lamports).
+# Mandatory protective ceiling: the signer refuses to sign any transaction exceeding this cap.
+# Operators must set this value explicitly based on their risk tolerance (values <= 0 are rejected).
+max_tip_lamports = 0  # REQUIRED: Set to positive tip cap in lamports before running
+
+# Strict Instruction Whitelist: Only calls to approved router programs are permitted.
+# Calling an approved router program executes its on-chain bytecode.
+allowed_router_programs = [
+    "Epkj9d6m2kvFmdAtCugaae6zdecfJxi1bbPnSwd4e1Dy"
+]
+
+# Strict Whitelist of approved Jito tip recipient accounts
+allowed_tip_accounts = [
+    "96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5",
+    "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe",
+    "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY",
+    "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49",
+    "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh",
+    "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+    "DttWaMuVvTiduZRnguLF7jNxTgiMBZ1hyAumKUiL2KRL",
+    "3AVi9Tg9Uo68tJfuvoKvqKNWKkC5wPdSSdeBnizKZ6jT"
+]

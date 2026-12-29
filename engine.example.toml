@@ -1,0 +1,52 @@
+# Solana DEX Routing Engine - Core Engine Configuration Template (engine.example.toml)
+# Note: The routing engine NEVER manages or touches private keys.
+# All cryptographic signing is delegated to client-signer via local Unix domain socket.
+
+# Evaluation / execution mode:
+# Set dry_run = true for local simulations and benchmarking without on-chain execution.
+dry_run = true
+
+# On-chain license key (wallet public address or issued license key)
+license_key = "YOUR_LICENSE_KEY_OR_PUBLIC_KEY"
+
+[network]
+# Environment variable holding your Solana Mainnet JSON-RPC endpoint
+rpc_url_env = "SOLANA_ARB_RPC_URL"
+
+# Real-time state streaming provider (e.g. yellowstone_grpc)
+stream_provider = "yellowstone_grpc"
+stream_key_env = "SOLANA_ARB_STREAM_TOKEN"
+stream_endpoint_env = "SOLANA_ARB_STREAM_ENDPOINT"
+
+# Network refresh intervals: operators must configure intervals matching provider SLA and rate limits:
+# index_refresh_seconds = <REQUIRED_INDEX_REFRESH_SECONDS>
+# blockhash_refresh_ms = <REQUIRED_BLOCKHASH_POLL_INTERVAL_MS>
+# bank_refresh_ms = <REQUIRED_BANK_CACHE_REFRESH_MS>
+
+[ipc]
+# Local Unix domain socket for passing unsigned candidate swap packets to client-signer
+socket_path = "/run/solana-dex/routing.sock"
+
+[execution]
+# Operator public wallet address (Base58) used for on-chain ATA calculation and route derivation.
+# The core engine only requires the PUBLIC key.
+payer_pubkey = "YOUR_PUBLIC_WALLET_ADDRESS"
+
+# Address Lookup Table (ALT) public key for transaction account compression
+alt = "YOUR_ADDRESS_LOOKUP_TABLE_PUBKEY"
+additional_alts = []
+
+# Operational risk policies (reserves, sizing, and loss boundaries):
+# Operators MUST specify these values in accordance with their capital allocation and risk model.
+# (Full production sizing guides and automated balance tooling are included in the post-purchase package).
+# native_reserve_lamports = <REQUIRED_MIN_SOL_RESERVE_IN_LAMPORTS>
+
+[fees]
+# Fee and tip policies:
+# Operators configure transaction priority fees and maximum tip limits according to cluster congestion.
+# priority_micro_lamports = <REQUIRED_COMPUTE_UNIT_PRICE_MICRO_LAMPORTS>
+# max_tip_lamports = <REQUIRED_MAX_TIP_CEILING_LAMPORTS>
+
+[sender]
+# Transaction dispatch mechanism (e.g. jito_bundle or rpc_direct)
+provider = "jito_bundle"
